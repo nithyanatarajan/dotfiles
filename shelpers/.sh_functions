@@ -39,3 +39,19 @@ function act-venv {
 function deact {
     deactivate
 }
+
+function pullall {
+    fd -H -I -t d -g .git "${1:-.}" -0 | xargs -0 -P8 -I{} sh -c '
+        repo=$(dirname "$1")
+        out=$(git -C "$repo" pull --ff-only 2>&1)
+        printf "== %s\n%s\n\n" "$repo" "$out"
+    ' _ {}
+}
+
+function statusall {
+    fd -H -I -t d -g .git "${1:-.}" -0 | xargs -0 -P8 -I{} sh -c '
+        repo=$(dirname "$1")
+        out=$(git -C "$repo" status 2>&1)
+        printf "== %s\n%s\n\n" "$repo" "$out"
+    ' _ {}
+}
